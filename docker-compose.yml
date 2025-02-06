@@ -1,5 +1,8 @@
 services:
 
-  hello-world:
-    restart: no
-    image: hello-world
+  reverse-proxy:
+    restart: always
+    build:
+      context: ./reverse-proxy
+    ports:
+      - 80:80
