@@ -6,3 +6,20 @@ services:
       context: ./reverse-proxy
     ports:
       - 80:80
+      - 443:443
+    env_file:
+      - ./reverse-proxy/reverse-proxy.env
+    volumes:
+      - ./certbot/data:/etc/letsencrypt:ro
+      - ./certbot/scripts:/opt/scripts
+    depends_on:
+      - certbot
+
+  certbot:
+    restart: no
+    build:
+      context: ./certbot
+    env_file:
+      - ./certbot/certbot.env
+    volumes:
+      - ./certbot/data:/etc/letsencrypt
