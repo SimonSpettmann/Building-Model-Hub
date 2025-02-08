@@ -15,6 +15,7 @@ services:
     depends_on:
       - certbot
       - frontend
+      - backend
 
   certbot:
     restart: no
@@ -29,3 +30,12 @@ services:
     restart: always
     build:
       context: ./frontend
+    depends_on:
+      - backend
+
+  backend:
+    restart: always
+    build:
+      context: ./backend
+    env_file:
+      - ./backend/backend.env

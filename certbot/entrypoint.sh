@@ -56,6 +56,7 @@ function script_certificate_get() {
 function script_certificates_get() {
   script_certificate_get "$SERVICE_DOMAIN"
   script_certificate_get "app.$SERVICE_DOMAIN"
+  script_certificate_get "api.$SERVICE_DOMAIN"
 }
 
 # Function to renew the certificates if they are close to expiry
