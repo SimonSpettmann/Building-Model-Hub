@@ -14,6 +14,7 @@ services:
       - ./certbot/scripts:/opt/scripts
     depends_on:
       - certbot
+      - frontend
 
   certbot:
     restart: no
@@ -23,3 +24,8 @@ services:
       - ./certbot/certbot.env
     volumes:
       - ./certbot/data:/etc/letsencrypt
+
+  frontend:
+    restart: always
+    build:
+      context: ./frontend
