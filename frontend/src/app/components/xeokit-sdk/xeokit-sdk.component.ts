@@ -41,7 +41,7 @@ export class XeokitSdkComponent implements OnInit {
     });
 
     const IfcAPI = new WebIFC.IfcAPI();
-    IfcAPI.SetWasmPath("https://cdn.jsdelivr.net/npm/web-ifc@0.0.66/");
+    IfcAPI.SetWasmPath("./assets/web-ifc/");
 
     IfcAPI.Init().then(() => {
       const ifcLoader = new WebIFCLoaderPlugin(this.viewer, {WebIFC, IfcAPI});
