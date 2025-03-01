@@ -11,6 +11,11 @@ read -p "E-Mail: " EMAIL
 read -s -p "Domain DNS API token: " \
   SERVICE_DOMAIN_DNS_API_TOKEN && echo
 
+read -p "Database user: " DATABASE_USER
+
+read -s -p "Database password: " \
+  DATABASE_PASSWORD && echo
+
 # Update the configuration files
 
 {
@@ -26,3 +31,7 @@ read -s -p "Domain DNS API token: " \
 {
   echo "SERVICE_DOMAIN=$DOMAIN"
 } > "./frontend/frontend.env"
+
+{
+  echo "NEO4J_AUTH=$DATABASE_USER/$DATABASE_PASSWORD"
+} > "./database/database.env"

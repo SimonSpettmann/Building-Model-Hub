@@ -39,3 +39,12 @@ services:
       context: ./backend
     env_file:
       - ./backend/backend.env
+
+  database:
+    restart: always
+    image: neo4j:latest
+    env_file:
+      - ./database/database.env
+    volumes:
+      - ./database/data:/data
+      - ./certbot/data:/etc/letsencrypt

@@ -33,3 +33,11 @@ services:
       - "9229:9229"
     volumes:
       - ./backend:/opt/bmh/backend
+
+  database:
+    extends:
+      file: docker-compose.yml
+      service: database
+    ports:
+      - 7474:7474
+      - 7687:7687
