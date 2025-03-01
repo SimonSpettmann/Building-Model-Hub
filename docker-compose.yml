@@ -1,0 +1,5 @@
+services:
+
+  hello-world:
+    restart: no
+    image: hello-world
