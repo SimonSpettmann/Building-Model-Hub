@@ -1,0 +1,33 @@
+services:
+
+  reverse-proxy:
+    extends:
+      file: docker-compose.yml
+      service: reverse-proxy
+
+  certbot:
+    extends:
+      file: docker-compose.yml
+      service: certbot
+
+  frontend:
+    extends:
+      file: docker-compose.yml
+      service: frontend
+    build:
+      context: ./frontend
+      dockerfile: ./Dockerfile.dev
+    env_file:
+      - ./frontend/frontend.env
+    volumes:
+      - ./frontend:/opt/bmh/frontend
+
+  backend:
+    extends:
+      file: docker-compose.yml
+      service: backend
+    build:
+      context: ./backend
+      dockerfile: ./Dockerfile.dev
+    volumes:
+      - ./backend:/opt/bmh/backend

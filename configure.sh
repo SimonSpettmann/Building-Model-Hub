@@ -22,3 +22,7 @@ read -s -p "Domain DNS API token: " \
   echo "SERVICE_EMAIL=$EMAIL"
   echo "SERVICE_DOMAIN_DNS_API_TOKEN=$SERVICE_DOMAIN_DNS_API_TOKEN"
 } > "./certbot/certbot.env"
+
+{
+  echo "SERVICE_DOMAIN=$DOMAIN"
+} > "./frontend/frontend.env"
