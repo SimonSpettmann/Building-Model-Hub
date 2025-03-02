@@ -6,6 +6,9 @@ set -e
 # Default compose file
 DOCKER_COMPOSE_FILE="docker-compose.yml"
 
+# Default detach mode
+DETACH_MODE=""
+
 function script_flags () {
   # Check flags
   for arg in "$@"; do
@@ -17,6 +20,13 @@ function script_flags () {
       continue
     fi
 
+    # Check for "--update" flag
+    if [ "$arg" == "--update" ]; then
+      # Set detach mode
+      DETACH_MODE="--detach"
+      continue
+    fi
+
   done
 }
 
@@ -24,7 +34,7 @@ function script_commands () {
   # Start project with latest Docker images
   docker compose --file "$DOCKER_COMPOSE_FILE" pull
   docker compose --file "$DOCKER_COMPOSE_FILE" build --pull
-  docker compose --file "$DOCKER_COMPOSE_FILE" up
+  docker compose --file "$DOCKER_COMPOSE_FILE" up $DETACH_MODE
 }
 
 function script_main () {
