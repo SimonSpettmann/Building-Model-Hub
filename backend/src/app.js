@@ -1,6 +1,8 @@
 const express = require('express');
 const cors = require('cors');
 
+const routes = require('./routes')
+
 // Create an Express application
 const app = express();
 
@@ -9,9 +11,7 @@ app.use(cors());
 app.use(express.json());
 
 // Register routes
-app.use('/', (req, res) => {
-    res.json({ message: 'Hello, World!' });
-});
+app.use(routes);
 
 // Export the configured app
 module.exports = app;
