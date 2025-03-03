@@ -9,4 +9,4 @@ RUN npm install
 
 EXPOSE 3000
 
-CMD [ "node", "--watch", "server.js" ]
+CMD [ "node", "--watch", "./src/server.js" ]
