@@ -33,5 +33,10 @@ read -s -p "Database password: " \
 } > "./frontend/frontend.env"
 
 {
+  echo "DATABASE_USER=$DATABASE_USER"
+  echo "DATABASE_PASSWORD=$DATABASE_PASSWORD"
+} > "./backend/backend.env"
+
+{
   echo "NEO4J_AUTH=$DATABASE_USER/$DATABASE_PASSWORD"
 } > "./database/database.env"
