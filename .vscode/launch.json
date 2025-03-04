@@ -1,0 +1,17 @@
+{
+    "configurations": [        
+        {
+            "name": "D: Backend",
+            "type": "node",
+            "request": "attach",
+            "address": "localhost",
+            "port": 9229,
+            "restart": true,
+            "localRoot": "${workspaceFolder}/backend",
+            "remoteRoot": "/opt/bmh/backend",
+            "skipFiles": [
+                "<node_internals>/**"
+            ]
+        }
+    ]
+}
