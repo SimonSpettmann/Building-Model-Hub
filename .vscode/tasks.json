@@ -1,0 +1,15 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "T: Backend",
+			"type": "shell",
+			"command": "docker compose exec -it backend npm test -- --runInBand --testTimeout=$(node -e 'console.log(Number.MAX_SAFE_INTEGER & 0x7FFFFFFF)')",
+			"problemMatcher": [],
+			"group": {
+				"kind": "test",
+				"isDefault": true
+			}
+		}
+	]
+}
