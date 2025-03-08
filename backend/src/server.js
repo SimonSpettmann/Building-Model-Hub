@@ -1,10 +1,11 @@
 const config = require('./config/app');
 const neo4jService = require('./services/neo4jService');
 const app = require('./app');
+const System = require('./system');
 
 async function startServer() {
-    console.log("Initializing database...");
-    await neo4jService.initialize();
+    console.log("Initializing system...");
+    await System.initialize();
 
     app.listen(config.port, () => {
         console.log(`Server running on port ${config.port}`);
