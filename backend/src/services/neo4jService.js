@@ -1,4 +1,5 @@
 const neo4j = require('neo4j-driver');
+const Cypher = require('@neo4j/cypher-builder');
 
 const config = require('../config/neo4j');
 
@@ -36,6 +37,29 @@ function parseRecords(records) {
     return records.map(record => parseRecord(record));
 };
 
+function getQueryDeleteOrphanNodes(root) {
+    const nodeRoot = new Cypher.Node();
+    let matchNodeRoot = new Cypher.Match(new Cypher.Pattern(
+        nodeRoot, { labels: root.labels }
+    ));
+
+    const nodeAny = new Cypher.Node();
+    let matchNodeAny = new Cypher.Pattern(nodeAny);
+
+    const relationship = new Cypher.Relationship();
+
+    let transitiveRelation = new Cypher.Pattern(nodeRoot).related(relationship, { length: "*" }).to(nodeAny);
+    let noTransitiveRelation = Cypher.not(new Cypher.Exists(new Cypher.Match(transitiveRelation)));
+
+    let nodeAnyIsNotNodeRoot = Cypher.not(Cypher.eq(nodeAny, nodeRoot));
+
+    const query = matchNodeRoot.with(nodeRoot).match(matchNodeAny)
+        .where(noTransitiveRelation).and().where(nodeAnyIsNotNodeRoot)
+        .detachDelete(nodeAny);
+
+    return query;
+}
+
 class Neo4jService {
     constructor() {
         this.driver = neo4j.driver(
@@ -64,8 +88,9 @@ class Neo4jService {
         await this.driver.close();
     }
 
-    async initialize() {
+    async initialize(root) {
         console.log("Checking database integrity...");
+        await this.runQuery(getQueryDeleteOrphanNodes(root));
         console.log("Database integrity check complete.");
     }
 }
