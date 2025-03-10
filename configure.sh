@@ -33,6 +33,7 @@ read -s -p "Database password: " \
 } > "./frontend/frontend.env"
 
 {
+  echo "SERVICE_DOMAIN=$DOMAIN"
   echo "DATABASE_USER=$DATABASE_USER"
   echo "DATABASE_PASSWORD=$DATABASE_PASSWORD"
 } > "./backend/backend.env"
