@@ -20,10 +20,10 @@ export class RegistrationComponent {
 
   email: string = '';
 
-  register() {
-    this.authService.register(this.email);
+  async register() {
+    const success = await this.authService.register(this.email);
 
-    // Redirect user to home after login
-    this.router.navigate(['/']);
+    if (success) this.router.navigate(['/']);
+    else console.error('Registration failed');
   }
 }

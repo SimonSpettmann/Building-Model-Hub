@@ -20,10 +20,11 @@ export class LoginComponent {
 
   email: string = '';
 
-  login() {
-    this.authService.login(this.email);
+  async login() {
+    const success = await this.authService.login(this.email);
 
-    // Redirect user to home after login
-    this.router.navigate(['/']);
+    if (success) this.router.navigate(['/']);
+    else console.error('Login failed');
   }
+
 }

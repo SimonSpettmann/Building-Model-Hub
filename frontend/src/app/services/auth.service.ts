@@ -1,39 +1,89 @@
 import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { fido2Get, fido2Create } from '@ownid/webauthn';
+
+import { ConfigService } from './config.service';
+
+interface AuthToken {
+  userIdentifier: string;
+  secret: string;
+}
 
 @Injectable({
   providedIn: 'root'
 })
 
 export class AuthService {
+  private api: string;
+
   private tokenKey = 'auth_token';
 
-  constructor() { }
+  constructor(private http: HttpClient, private configService: ConfigService) {
+    this.api = this.configService.getApiBaseUrl();
+  }
 
-  private setToken(tokenValue: object) {
-    const tokenValueJSON = JSON.stringify(tokenValue);
+  private setToken(token: AuthToken) {
+    const tokenValueJSON = JSON.stringify(token);
     localStorage.setItem(this.tokenKey, tokenValueJSON);
   }
 
-  private getToken(): object | null {
+  private getToken(): AuthToken | null {
     const tokenValueJSON = localStorage.getItem(this.tokenKey);
-
     if (tokenValueJSON == null) return null;
-    return JSON.parse(tokenValueJSON);
+    return JSON.parse(tokenValueJSON) as AuthToken;
   }
 
   private removeToken() {
     localStorage.removeItem(this.tokenKey);
   }
 
-  register(email: string) {
-    console.log(`Registering user with email: ${email}`);
+  async register(email: string): Promise<boolean> {
+    const username: string = email;
+
+    try {
+      const api_endpoint_register_start: string = `${this.api}/users/register/start`;
+      const api_endpoint_register_finish: string = `${this.api}/users/register/finish`;
+
+      const response_start = await this.http.post(api_endpoint_register_start, { username }).toPromise();
+      const publicKeyCredentialCreationOptions = response_start as PublicKeyCredentialCreationOptions;
+
+      const fidoData = await fido2Create(publicKeyCredentialCreationOptions, username);
+
+      const response_finish = await this.http.post<boolean>(api_endpoint_register_finish, fidoData).toPromise();
+
+      if (response_finish !== true) {
+        throw new Error(`Unexpected backend response - ${JSON.stringify(response_finish)}`);
+      }
+      return true;
+    } catch (error) {
+      console.error("Error during registration:", error);
+      return false;
+    }
   }
 
-  login(email: string) {
-    this.setToken({
-      userIdentifier: email,
-      secret: 'secret'
-    });
+  async login(email: string): Promise<boolean> {
+    try {
+      const username: string = email;
+
+      const api_endpoint_login_start: string = `${this.api}/users/login/start`;
+      const api_endpoint_login_finish: string = `${this.api}/users/login/finish`;
+
+      const response_start = await this.http.post(api_endpoint_login_start, { username }).toPromise();
+      const publicKeyCredentialRequestOptions = response_start as PublicKeyCredentialRequestOptions;
+
+      const assertion = await fido2Get(publicKeyCredentialRequestOptions, username);
+
+      const response_finish = await this.http.post(api_endpoint_login_finish, assertion).toPromise();
+
+      this.setToken({
+        userIdentifier: username,
+        secret: 'secret'
+      });
+      return true;
+    } catch (error) {
+      console.error("Error during login:", error);
+      return false;
+    }
   }
 
   isAuthenticated(): boolean {
