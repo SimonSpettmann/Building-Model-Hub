@@ -1,3 +1,7 @@
 import { Routes } from '@angular/router';
 
-export const routes: Routes = [];
+import { HelloWorldComponent } from './components/hello-world/hello-world.component';
+
+export const routes: Routes = [
+    { path: '', component: HelloWorldComponent },
+];

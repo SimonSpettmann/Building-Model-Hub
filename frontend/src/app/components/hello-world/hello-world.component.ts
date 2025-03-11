@@ -6,6 +6,7 @@ import { Component } from '@angular/core';
   templateUrl: './hello-world.component.html',
   styleUrl: './hello-world.component.scss'
 })
-export class HelloWorldComponent {
 
+export class HelloWorldComponent {
+  title = 'Hello, World!';
 }
