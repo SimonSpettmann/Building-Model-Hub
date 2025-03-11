@@ -26,4 +26,8 @@ export class RegistrationComponent {
     if (success) this.router.navigate(['/']);
     else console.error('Registration failed');
   }
+
+  navigateToLogin() {
+    this.router.navigate(['/login']);
+  }
 }
