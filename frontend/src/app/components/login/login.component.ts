@@ -1,11 +1,29 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { inject } from '@angular/core';
+
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-login',
-  imports: [],
+  standalone: true,
+  imports: [FormsModule],
   templateUrl: './login.component.html',
-  styleUrl: './login.component.scss'
+  styleUrl: './login.component.scss',
+  providers: [AuthService]
 })
-export class LoginComponent {
 
+export class LoginComponent {
+  private authService = inject(AuthService);
+  private router = inject(Router);
+
+  email: string = '';
+
+  login() {
+    this.authService.login(this.email);
+
+    // Redirect user to home after login
+    this.router.navigate(['/']);
+  }
 }
