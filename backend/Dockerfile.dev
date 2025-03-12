@@ -1,4 +1,4 @@
-FROM node:22-alpine
+FROM node:22
 
 USER node
 
@@ -8,5 +8,7 @@ COPY --chown=node:node package*.json ./
 RUN npm install
 
 EXPOSE 3000
+
+ENTRYPOINT [ "./entrypoint.sh" ]
 
 CMD [ "node", "--watch", "--inspect=0.0.0.0:9229", "./src/server.js" ]

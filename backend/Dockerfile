@@ -1,4 +1,4 @@
-FROM node:22-alpine
+FROM node:22
 
 USER node
 
@@ -10,5 +10,7 @@ RUN npm install
 COPY --chown=node:node ./ ./
 
 EXPOSE 3000
+
+ENTRYPOINT [ "./entrypoint.sh" ]
 
 CMD [ "node", "./src/server.js" ]
