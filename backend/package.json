@@ -12,6 +12,7 @@
     "@neo4j/cypher-builder": "^2.3.2",
     "@simplewebauthn/server": "^13.1.1",
     "cbor": "^10.0.3",
+    "cookie": "^1.0.2",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "email-validator": "^2.0.4",
