@@ -100,9 +100,28 @@ export class AuthService {
     }
   }
 
-  isAuthenticated(): boolean {
-    // Returns true if token exists, otherwise false
-    return !!this.getToken();
+  async isAuthenticated(): Promise<boolean> {
+    // Check if the token exists
+    if (!this.getToken()) return false;
+
+    // Check if the server validates login
+    try {
+      await this.http.get(
+        `${this.api}/users/validate`,
+        { withCredentials: true }
+      ).toPromise();
+
+      // If the request succeeds (status 200), return true
+      return true;
+    } catch (error: any) {
+      if (error.status >= 400 && error.status < 500) {
+        // If the request fails with a 4xx error, return false
+        return false;
+      } else {
+        // If the request fails with any other error, throw it
+        throw error;
+      }
+    }
   }
 
   logout() {

@@ -10,8 +10,8 @@ import { AuthService } from '../services/auth.service';
 export class AuthGuard implements CanActivate {
   constructor(private authService: AuthService, private router: Router) {}
 
-  canActivate(): boolean {
-    if (this.authService.isAuthenticated()) {
+  async canActivate(): Promise<boolean> {
+    if (await this.authService.isAuthenticated()) {
       return true; // Allow access
     } else {
       // Redirect to login if not authenticated
