@@ -1,5 +1,6 @@
 const passkeyService = require('../../services/passkeyService');
 const User = require('../../models/UserModel');
+const jwtService = require('../../services/jwtService');
 
 module.exports.loginStart = async (req, res) => {
     try {
@@ -72,6 +73,19 @@ module.exports.loginFinish = async (req, res) => {
             if (!verified) {
                 return res.status(400).json({ error: "Verification failed" });
             }
+
+            // Generate a JWT with the user identifier as subject
+            const userIdentifier = user.getUserIdentifier();
+            const token = jwtService.sign(userIdentifier);
+
+            // Send the JWT to the client as a httpOnly cookie
+            res.cookie('auth_token', token, {
+                httpOnly: true,
+                secure: true,
+                sameSite: 'Strict',
+                domain: `${process.env.SERVICE_DOMAIN}`,
+                maxAge: 24 * 60 * 60 * 1000
+            });
 
             return res.status(200).send(true);
         } catch (error) {

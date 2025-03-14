@@ -73,7 +73,7 @@ export class AuthService {
 
       const assertion = await fido2Get(publicKeyCredentialRequestOptions, username);
 
-      const response_finish = await this.http.post(api_endpoint_login_finish, assertion).toPromise();
+      const response_finish = await this.http.post(api_endpoint_login_finish, assertion, { withCredentials: true }).toPromise();
 
       this.setToken({
         userIdentifier: username,
