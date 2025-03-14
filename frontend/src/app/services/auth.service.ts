@@ -6,7 +6,13 @@ import { ConfigService } from './config.service';
 
 interface AuthToken {
   userIdentifier: string;
-  secret: string;
+}
+
+interface LoginResponse {
+  success: boolean;
+  data: {
+    userIdentifier: string;
+  };
 }
 
 @Injectable({
@@ -16,7 +22,7 @@ interface AuthToken {
 export class AuthService {
   private api: string;
 
-  private tokenKey = 'auth_token';
+  private tokenKey = 'AuthService';
 
   constructor(private http: HttpClient, private configService: ConfigService) {
     this.api = this.configService.getApiBaseUrl();
@@ -73,12 +79,20 @@ export class AuthService {
 
       const assertion = await fido2Get(publicKeyCredentialRequestOptions, username);
 
-      const response_finish = await this.http.post(api_endpoint_login_finish, assertion, { withCredentials: true }).toPromise();
+      const response_finish = await this.http.post<LoginResponse>(
+        api_endpoint_login_finish, assertion, { withCredentials: true }
+      ).toPromise();
+      
+      if (!response_finish || !response_finish.data || !response_finish.data.userIdentifier) {
+        throw new Error("The response did not contain the user identifier");
+      }
+
+      const userIdentifier = response_finish.data.userIdentifier;
 
       this.setToken({
-        userIdentifier: username,
-        secret: 'secret'
+        userIdentifier: userIdentifier,
       });
+
       return true;
     } catch (error) {
       console.error("Error during login:", error);

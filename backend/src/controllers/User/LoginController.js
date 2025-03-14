@@ -87,7 +87,7 @@ module.exports.loginFinish = async (req, res) => {
                 maxAge: 24 * 60 * 60 * 1000
             });
 
-            return res.status(200).send(true);
+            return res.status(200).json({ success: true, data: { userIdentifier } });
         } catch (error) {
             return res.status(400).json({ error: "Verification failed", details: error.message });
         } finally {
