@@ -7,7 +7,10 @@ const routes = require('./routes')
 const app = express();
 
 // Middleware configuration
-app.use(cors());
+app.use(cors({
+    origin: [`https://app.${process.env.SERVICE_DOMAIN}`],
+    credentials: true
+}));
 app.use(express.json());
 
 // Register routes
