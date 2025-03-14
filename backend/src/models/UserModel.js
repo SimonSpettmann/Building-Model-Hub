@@ -51,6 +51,14 @@ class User extends Node {
         return user;
     }
 
+    getEmail() {
+        return this.properties.email;
+    }
+
+    getUserIdentifier() {
+        return this.getEmail();
+    }
+
     setExpectedChallenge(challengeBase64) {
         this.properties.expectedChallenge = challengeBase64;
     }
