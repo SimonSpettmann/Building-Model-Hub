@@ -39,6 +39,16 @@ class User extends Node {
         };
     }
 
+    static instantiate(elementId, labels, properties) {
+        const user = new User(null);
+
+        user.elementId = elementId;
+        user.labels = labels;
+        user.properties = properties;
+
+        return user;
+    }
+
     static async getUser(email) {
         const users = await User.getByAttributes(null, { email });
 
@@ -50,12 +60,11 @@ class User extends Node {
             throw new Error("Multiple users found with the same email");
         }
 
-        const user = new User(null);
-        user.elementId = users[0].elementId;
-        user.labels = users[0].labels;
-        user.properties = users[0].properties;
-
-        return user;
+        return User.instantiate(
+            users[0].elementId,
+            users[0].labels,
+            users[0].properties,
+        );
     }
 
     async create() {
