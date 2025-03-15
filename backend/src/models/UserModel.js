@@ -1,5 +1,3 @@
-var emailValidator = require("email-validator");
-
 const Node = require("./neo4j/NodeModel");
 const Serialization = require("../utils/neo4j/Serialization");
 
@@ -15,10 +13,6 @@ class User extends Node {
             throw new Error("Not exactly one record");
 
         User.node.elementId = records[0].elementId;
-    }
-
-    static isValidEmail(email) {
-        return emailValidator.validate(email);
     }
 
     constructor(email) {

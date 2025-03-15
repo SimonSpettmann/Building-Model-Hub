@@ -1,11 +1,12 @@
 const passkeyService = require('../../services/passkeyService');
 const User = require('../../models/UserModel');
+const UserValidator = require('../../utils/User/Validator');
 
 module.exports.registerStart = async (req, res) => {
     try {
         const email = req.body.username;
 
-        if (!User.isValidEmail(email)) {
+        if (!UserValidator.isValidEmail(email)) {
             return res.status(400).json({ error: "Invalid email" });
         }
 
@@ -43,7 +44,7 @@ module.exports.registerFinish = async (req, res) => {
         const email = req.body.username;
         const response = req.body.data;
 
-        if (!User.isValidEmail(email)) {
+        if (!UserValidator.isValidEmail(email)) {
             return res.status(400).json({ error: "Invalid email" });
         }
 
