@@ -2,6 +2,25 @@ const Cypher = require('@neo4j/cypher-builder');
 
 const neo4jService = require('../../services/neo4jService');
 
+function fromRecord(record) {
+    return new Edge(
+        record._fields[0].elementId,
+        record._fields[0].startNodeElementId,
+        record._fields[0].endNodeElementId,
+        record._fields[0].type,
+        record._fields[0].properties,
+    );
+}
+
+function fromRecords(records) {
+    if (records.length === 0) return null;
+    return records.map(record => fromRecord(record));
+}
+
+function firstFromRecords(records) {
+    return fromRecords(records)?.[0] || null;
+}
+
 class Edge {
     constructor(elementId = null, sourceId, targetId, type, properties = {}) {
         this.elementId = elementId;
@@ -9,25 +28,6 @@ class Edge {
         this.targetId = targetId;
         this.type = type;
         this.properties = properties;
-    }
-
-    static fromRecord(record) {
-        return new Edge(
-            record._fields[0].elementId,
-            record._fields[0].startNodeElementId,
-            record._fields[0].endNodeElementId,
-            record._fields[0].type,
-            record._fields[0].properties,
-        );
-    }
-
-    static fromRecords(records) {
-        if (records.length === 0) return null;
-        return records.map(record => Edge.fromRecord(record));
-    }
-
-    static firstFromRecords(records) {
-        return Edge.fromRecords(records)?.[0] || null;
     }
 
     static async getByElementId(elementId) {
@@ -43,7 +43,7 @@ class Edge {
             throw new Error("Edge not found");
         }
 
-        return Edge.firstFromRecords(records);
+        return firstFromRecords(records);
     }
 
     static async getByAttributes(sourceId = null, targetId = null, type = null, properties = {}) {
@@ -81,7 +81,7 @@ class Edge {
         query = query.return(relationship);
 
         const records = await neo4jService.runQuery(query);
-        const edges = Edge.fromRecords(records);
+        const edges = fromRecords(records);
         return (edges ? edges : []);
     }
 
@@ -107,7 +107,7 @@ class Edge {
             .return(relationship);
 
         const records = await neo4jService.runQuery(query);
-        const createdEdge = Edge.firstFromRecords(records);
+        const createdEdge = firstFromRecords(records);
 
         this.elementId = createdEdge.elementId;
 
@@ -132,7 +132,7 @@ class Edge {
             .return(relationship);
 
         const records = await neo4jService.runQuery(query);
-        return Edge.firstFromRecords(records);
+        return firstFromRecords(records);
     }
 
     async delete() {

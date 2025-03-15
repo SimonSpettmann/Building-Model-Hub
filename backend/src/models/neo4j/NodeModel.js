@@ -3,28 +3,28 @@ const Cypher = require('@neo4j/cypher-builder');
 const neo4jService = require('../../services/neo4jService');
 const Edge = require('./EdgeModel');
 
+function fromRecord(record) {
+    return new Node(
+        record._fields[0].elementId,
+        record._fields[0].labels,
+        record._fields[0].properties,
+    );
+}
+
+function fromRecords(records) {
+    if (records.length === 0) return null;
+    return records.map(record => fromRecord(record));
+}
+
+function firstFromRecords(records) {
+    return fromRecords(records)?.[0] || null;
+}
+
 class Node {
     constructor(elementId = null, labels = [], properties = {}) {
         this.elementId = elementId;
         this.labels = labels;
         this.properties = properties;
-    }
-
-    static fromRecord(record) {
-        return new Node(
-            record._fields[0].elementId,
-            record._fields[0].labels,
-            record._fields[0].properties,
-        );
-    }
-
-    static fromRecords(records) {
-        if (records.length === 0) return null;
-        return records.map(record => Node.fromRecord(record));
-    }
-
-    static firstFromRecords(records) {
-        return Node.fromRecords(records)?.[0] || null;
     }
 
     static async getByElementId(elementId) {
@@ -40,7 +40,7 @@ class Node {
             throw new Error("Node not found");
         }
 
-        return Node.firstFromRecords(records);
+        return firstFromRecords(records);
     }
 
     static async getByAttributes(labels, properties) {
@@ -57,7 +57,7 @@ class Node {
         query.return(node);
 
         const records = await neo4jService.runQuery(query);
-        const nodes = Node.fromRecords(records);
+        const nodes = fromRecords(records);
         return (nodes ? nodes : []);
     }
 
@@ -75,7 +75,7 @@ class Node {
         ]).return(node);
 
         const records = await neo4jService.runQuery(query);
-        const createdNode = Node.firstFromRecords(records);
+        const createdNode = firstFromRecords(records);
 
         this.elementId = createdNode.elementId;
 
@@ -100,7 +100,7 @@ class Node {
         ]).return(node);
 
         const records = await neo4jService.runQuery(query);
-        return Node.firstFromRecords(records);
+        return firstFromRecords(records);
     }
 
     async delete() {
