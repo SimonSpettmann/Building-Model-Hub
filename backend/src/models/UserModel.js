@@ -1,7 +1,6 @@
 var emailValidator = require("email-validator");
 
 const Node = require("./neo4j/NodeModel");
-const Edge = require("./neo4j/EdgeModel");
 const Serialization = require("../utils/neo4j/Serialization");
 
 class User extends Node {
@@ -26,12 +25,6 @@ class User extends Node {
         super(null, ["user"], { email });
     }
 
-    async create() {
-        await super.create();
-        User.node.relate(this, "USER");
-        await User.node.update();
-    }
-
     static async getUser(email) {
         const users = await User.getByAttributes(null, { email });
 
@@ -51,12 +44,22 @@ class User extends Node {
         return user;
     }
 
+    async create() {
+        await super.create();
+        User.node.relate(this, "USER");
+        await User.node.update();
+    }
+
     getEmail() {
         return this.properties.email;
     }
 
     getUserIdentifier() {
         return this.getEmail();
+    }
+
+    getExpectedChallenge() {
+        return this.properties.expectedChallenge;
     }
 
     setExpectedChallenge(challengeBase64) {
@@ -67,16 +70,12 @@ class User extends Node {
         delete this.properties.expectedChallenge;
     }
 
-    getExpectedChallenge() {
-        return this.properties.expectedChallenge;
+    getRegistrationInfo() {
+        return Serialization.decode(this.properties.registrationInfo);
     }
 
     setRegistrationInfo(registrationInfo) {
         this.properties.registrationInfo = Serialization.encode(registrationInfo);
-    }
-
-    getRegistrationInfo() {
-        return Serialization.decode(this.properties.registrationInfo);
     }
 }
 
