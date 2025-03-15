@@ -15,6 +15,19 @@ class User extends Node {
         User.node.elementId = records[0].elementId;
     }
 
+    get email() { return this.properties.email; }
+    set email(value) { this.properties.email = value; }
+
+    get expectedChallenge() { return this.properties.expectedChallenge; }
+    set expectedChallenge(value) { this.properties.expectedChallenge = value; }
+
+    get registrationInfo() {
+        return Serialization.decode(this.properties.registrationInfo);
+    }
+    set registrationInfo(value) {
+        this.properties.registrationInfo = Serialization.encode(value);
+    }
+
     constructor(email) {
         super(null, ["user"], { email });
     }
@@ -44,32 +57,12 @@ class User extends Node {
         await User.node.update();
     }
 
-    getEmail() {
-        return this.properties.email;
-    }
-
     getUserIdentifier() {
-        return this.getEmail();
-    }
-
-    getExpectedChallenge() {
-        return this.properties.expectedChallenge;
-    }
-
-    setExpectedChallenge(challengeBase64) {
-        this.properties.expectedChallenge = challengeBase64;
+        return this.email;
     }
 
     clearExpectedChallenge() {
         delete this.properties.expectedChallenge;
-    }
-
-    getRegistrationInfo() {
-        return Serialization.decode(this.properties.registrationInfo);
-    }
-
-    setRegistrationInfo(registrationInfo) {
-        this.properties.registrationInfo = Serialization.encode(registrationInfo);
     }
 }
 

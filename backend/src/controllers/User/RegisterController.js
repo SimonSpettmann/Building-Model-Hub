@@ -25,7 +25,7 @@ module.exports.registerStart = async (req, res) => {
         const challenge = passkeyService.generateChallenge();
         const challengeBase64 = passkeyService.convertChallenge(challenge);
 
-        user.setExpectedChallenge(challengeBase64);
+        user.expectedChallenge = challengeBase64;
         await user.update();
 
         const publicKeyCredentialCreationOptions =
@@ -59,7 +59,7 @@ module.exports.registerFinish = async (req, res) => {
             return res.status(404).json({ error: error.message });
         }
 
-        const expectedChallenge = user.getExpectedChallenge();
+        const expectedChallenge = user.expectedChallenge;
 
         let verification;
 
@@ -75,7 +75,7 @@ module.exports.registerFinish = async (req, res) => {
 
         if (verified) {
             user.clearExpectedChallenge();
-            user.setRegistrationInfo(registrationInfo);
+            user.registrationInfo = registrationInfo;
             await user.update();
 
             return res.status(200).send(true);

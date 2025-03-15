@@ -25,10 +25,10 @@ module.exports.loginStart = async (req, res) => {
         const challenge = passkeyService.generateChallenge();
         const challengeBase64 = passkeyService.convertChallenge(challenge);
 
-        user.setExpectedChallenge(challengeBase64);
+        user.expectedChallenge = challengeBase64;
         await user.update();
 
-        const registrationInfo = await user.getRegistrationInfo();
+        const registrationInfo = user.registrationInfo;
 
         const publicKeyCredentialRequestOptions =
             passkeyService.getPublicKeyCredentialRequestOptions(
@@ -61,8 +61,8 @@ module.exports.loginFinish = async (req, res) => {
             return res.status(404).json({ error: error.message });
         }
 
-        const expectedChallenge = user.getExpectedChallenge();
-        const registrationInfo = user.getRegistrationInfo();
+        const expectedChallenge = user.expectedChallenge;
+        const registrationInfo = user.registrationInfo;
 
         try {
             const verification = await passkeyService.verifyAuthenticationResponse(
@@ -92,7 +92,7 @@ module.exports.loginFinish = async (req, res) => {
         } catch (error) {
             return res.status(400).json({ error: "Verification failed", details: error.message });
         } finally {
-            await user.clearExpectedChallenge();
+            user.clearExpectedChallenge();
             await user.update();
         }
     } catch (error) {
