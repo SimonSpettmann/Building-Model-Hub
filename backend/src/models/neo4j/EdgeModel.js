@@ -22,12 +22,37 @@ function firstFromRecords(records) {
 }
 
 class Edge {
+    get elementId() { return this._elementId; }
+    set elementId(value) { this._elementId = value; }
+
+    get sourceId() { return this._sourceId; }
+    set sourceId(value) { this._sourceId = value; }
+
+    get targetId() { return this._targetId; }
+    set targetId(value) { this._targetId = value; }
+
+    get type() { return this._type; }
+    set type(value) { this._type = value; }
+
+    get properties() { return this._properties; }
+    set properties(value) { this._properties = value; }
+
     constructor(elementId = null, sourceId, targetId, type, properties = {}) {
         this.elementId = elementId;
         this.sourceId = sourceId;
         this.targetId = targetId;
         this.type = type;
         this.properties = properties;
+    }
+
+    toJSON() {
+        return {
+            elementId: this._elementId,
+            sourceId: this._sourceId,
+            targetId: this._targetId,
+            type: this._type,
+            properties: this._properties
+        };
     }
 
     static async getByElementId(elementId) {

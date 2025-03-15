@@ -21,10 +21,27 @@ function firstFromRecords(records) {
 }
 
 class Node {
+    get elementId() { return this._elementId; }
+    set elementId(value) { this._elementId = value; }
+
+    get labels() { return this._labels; }
+    set labels(value) { this._labels = value; }
+
+    get properties() { return this._properties; }
+    set properties(value) { this._properties = value; }
+
     constructor(elementId = null, labels = [], properties = {}) {
         this.elementId = elementId;
         this.labels = labels;
         this.properties = properties;
+    }
+
+    toJSON() {
+        return {
+            elementId: this._elementId,
+            labels: this._labels,
+            properties: this._properties
+        };
     }
 
     static async getByElementId(elementId) {

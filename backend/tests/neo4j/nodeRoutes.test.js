@@ -50,7 +50,8 @@ describe("Node API Routes", () => {
         const createNode = async (node) => {
             const res = await request(BASE_URL)
                 .post(`${PATH_NEO4J_NODES}`)
-                .send(node)
+                .set('Content-Type', 'application/json')
+                .send(JSON.stringify(node))
                 .expect(201);
 
             // Initialize elementId after creation
@@ -110,7 +111,8 @@ describe("Node API Routes", () => {
 
         const res = await request(BASE_URL)
             .put(`${PATH_NEO4J_NODES}/${node1.elementId}`)
-            .send(node1)
+            .set('Content-Type', 'application/json')
+            .send(JSON.stringify(node1))
             .expect(200);
 
         validateResponseBody(res, node1);

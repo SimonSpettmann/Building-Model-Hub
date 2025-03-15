@@ -58,7 +58,8 @@ describe("Edge API Routes", () => {
     beforeAll(async () => {
         const sourceRes = await request(BASE_URL)
             .post(PATH_NEO4J_NODES)
-            .send(sourceNode);
+            .set('Content-Type', 'application/json')
+            .send(JSON.stringify(sourceNode));
 
         sourceNode.elementId = sourceRes.body.data.elementId;
         edge1.sourceId = sourceNode.elementId;
@@ -66,7 +67,8 @@ describe("Edge API Routes", () => {
 
         const targetRes = await request(BASE_URL)
             .post(PATH_NEO4J_NODES)
-            .send(targetNode);
+            .set('Content-Type', 'application/json')
+            .send(JSON.stringify(targetNode));
 
         targetNode.elementId = targetRes.body.data.elementId;
         edge1.targetId = targetNode.elementId;
@@ -87,7 +89,8 @@ describe("Edge API Routes", () => {
         const createEdge = async (edge) => {
             const res = await request(BASE_URL)
                 .post(PATH_NEO4J_EDGES)
-                .send(edge)
+                .set('Content-Type', 'application/json')
+                .send(JSON.stringify(edge))
                 .expect(201);
 
             // Initialize elementId after creation
@@ -137,7 +140,8 @@ describe("Edge API Routes", () => {
 
         const res = await request(BASE_URL)
             .put(`${PATH_NEO4J_EDGES}/${edge1.elementId}`)
-            .send(edge1)
+            .set('Content-Type', 'application/json')
+            .send(JSON.stringify(edge1))
             .expect(200);
 
         validateResponseBody(res, edge1);
