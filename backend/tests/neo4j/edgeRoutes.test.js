@@ -24,11 +24,7 @@ describe("Edge API Routes", () => {
     const validateResponseBody = (res, expected) => {
         expect(res.body.success).toBe(true);
 
-        expect(res.body.data).toHaveProperty("elementId");
-        expect(res.body.data).toHaveProperty("type");
-        expect(res.body.data).toHaveProperty("properties");
-
-        const edge = new Edge(
+        const data = new Edge(
             res.body.data.elementId,
             res.body.data.sourceId,
             res.body.data.targetId,
@@ -36,17 +32,26 @@ describe("Edge API Routes", () => {
             res.body.data.properties,
         );
 
-        expect(edge).toStrictEqual(expected);
+        expect(data).toStrictEqual(expected);
     };
 
     const validateResponseBodyArray = (res, expected) => {
         expect(res.body.success).toBe(true);
-        const data = res.body.data;
 
-        expect(Array.isArray(data)).toBe(true);
+        const data = res.body.data.map(
+            edge => new Edge(
+                edge.elementId,
+                edge.sourceId,
+                edge.targetId,
+                edge.type,
+                edge.properties,
+            )
+        )
 
         expect(data).toEqual(
-            expect.arrayContaining(expected.map(node => expect.objectContaining(node)))
+            expect.arrayContaining(expected.map(
+                edge => expect.objectContaining(edge)
+            ))
         );
     };
 

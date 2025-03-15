@@ -16,29 +16,33 @@ describe("Node API Routes", () => {
 
     const validateResponseBody = (res, expected) => {
         expect(res.body.success).toBe(true);
-        const data = res.body.data;
 
-        expect(data).toHaveProperty("elementId");
-        expect(data).toHaveProperty("labels");
-        expect(data).toHaveProperty("properties");
-
-        const node = new Node(
-            data.elementId,
-            data.labels,
-            data.properties,
+        const data = new Node(
+            res.body.data.elementId,
+            res.body.data.labels,
+            res.body.data.properties,
         );
 
-        expect(node).toStrictEqual(expected);
+        expect(data).toStrictEqual(expected);
     };
 
     const validateResponseBodyArray = (res, expected) => {
         expect(res.body.success).toBe(true);
-        const data = res.body.data;
+
+        const data = res.body.data.map(
+            node => new Node(
+                node.elementId,
+                node.labels,
+                node.properties,
+            )
+        );
 
         expect(Array.isArray(data)).toBe(true);
 
         expect(data).toEqual(
-            expect.arrayContaining(expected.map(node => expect.objectContaining(node)))
+            expect.arrayContaining(expected.map(
+                node => expect.objectContaining(node)
+            ))
         );
     };
 
