@@ -18,7 +18,7 @@ describe("Root API Routes", () => {
         expect(res.body).toStrictEqual(expected);
     };
 
-    test(`GET ${PATH_ROOT} - Retrieve an Edge`, async () => {
+    test(`GET ${PATH_ROOT}`, async () => {
         const res = await request(BASE_URL)
             .get(`${PATH_ROOT}`)
             .expect(200);
