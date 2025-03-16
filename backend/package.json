@@ -18,6 +18,7 @@
     "email-validator": "^2.0.4",
     "express": "^4.21.2",
     "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
     "neo4j-driver": "^5.28.1",
     "uuid": "^11.1.0"
   },
