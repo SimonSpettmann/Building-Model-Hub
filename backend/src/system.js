@@ -2,6 +2,7 @@ const Node = require('./models/neo4j/NodeModel');
 const Edge = require('./models/neo4j/EdgeModel');
 const neo4jService = require('./services/neo4jService');
 const User = require('./models/UserModel');
+const File = require('./models/FileModel');
 
 class System {
     static node = new Node(null, ["root"], {});
@@ -35,6 +36,7 @@ class System {
 
     static async initializeComponents() {
         await this.initializeComponent(User);
+        await this.initializeComponent(File);
     }
 
     static async initialize() {
