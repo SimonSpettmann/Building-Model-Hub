@@ -1,5 +1,3 @@
-// edgeRoutes.test.js
-
 const request = require("supertest");
 
 const config = require("../../src/config/app");
@@ -14,75 +12,79 @@ const BASE_URL = `${SCHEME}://${HOST}:${PORT}`;
 const PATH_NEO4J_EDGES = '/neo4j/edges';
 const PATH_NEO4J_NODES = '/neo4j/nodes';
 
-describe("Edge API Routes", () => {
-    const sourceNode = new Node(null, ["Person"], { name: "Alice" });
-    const targetNode = new Node(null, ["Person"], { name: "Bob" });
+const sourceNode = new Node(null, ["Person"], { name: "Alice" });
+const targetNode = new Node(null, ["Person"], { name: "Bob" });
 
-    let edge1 = new Edge(null, null, null, "FRIENDS", { since: 2020 });
-    let edge2 = new Edge(null, null, null, "ENEMIES", { since: 1010 });
+let edge1 = new Edge(null, null, null, "FRIENDS", { since: 2020 });
+let edge2 = new Edge(null, null, null, "ENEMIES", { since: 1010 });
 
-    const validateResponseBody = (res, expected) => {
-        expect(res.body.success).toBe(true);
+function validateResponseBody(res, expected) {
+    expect(res.body.success).toBe(true);
 
-        const data = new Edge(
-            res.body.data.elementId,
-            res.body.data.sourceId,
-            res.body.data.targetId,
-            res.body.data.type,
-            res.body.data.properties,
-        );
+    const data = new Edge(
+        res.body.data.elementId,
+        res.body.data.sourceId,
+        res.body.data.targetId,
+        res.body.data.type,
+        res.body.data.properties,
+    );
 
-        expect(data).toStrictEqual(expected);
-    };
+    expect(data).toStrictEqual(expected);
+};
 
-    const validateResponseBodyArray = (res, expected) => {
-        expect(res.body.success).toBe(true);
+function validateResponseBodyArrayContains(res, expected) {
+    expect(res.body.success).toBe(true);
 
-        const data = res.body.data.map(
-            edge => new Edge(
-                edge.elementId,
-                edge.sourceId,
-                edge.targetId,
-                edge.type,
-                edge.properties,
-            )
+    const data = res.body.data.map(
+        edge => new Edge(
+            edge.elementId,
+            edge.sourceId,
+            edge.targetId,
+            edge.type,
+            edge.properties,
         )
+    )
 
-        expect(data).toEqual(
-            expect.arrayContaining(expected.map(
-                edge => expect.objectContaining(edge)
-            ))
-        );
-    };
+    expect(data).toEqual(
+        expect.arrayContaining(expected.map(
+            edge => expect.objectContaining(edge)
+        ))
+    );
+};
 
+describe("Edge API Routes", () => {
     beforeAll(async () => {
-        const sourceRes = await request(BASE_URL)
-            .post(PATH_NEO4J_NODES)
-            .set('Content-Type', 'application/json')
-            .send(JSON.stringify(sourceNode));
+        const createNode = async (node) => {
+            const res = await request(BASE_URL)
+                .post(`${PATH_NEO4J_NODES}`)
+                .set('Content-Type', 'application/json')
+                .send(JSON.stringify(node))
+                .expect(201);
 
-        sourceNode.elementId = sourceRes.body.data.elementId;
+            return res.body.data;
+        }
+
+        const sourceNodeRes = await createNode(sourceNode);
+
+        sourceNode.elementId = sourceNodeRes.elementId;
         edge1.sourceId = sourceNode.elementId;
         edge2.targetId = sourceNode.elementId;
+        
+        const targetNodeRes = await createNode(sourceNode);
 
-        const targetRes = await request(BASE_URL)
-            .post(PATH_NEO4J_NODES)
-            .set('Content-Type', 'application/json')
-            .send(JSON.stringify(targetNode));
-
-        targetNode.elementId = targetRes.body.data.elementId;
+        targetNode.elementId = targetNodeRes.elementId;
         edge1.targetId = targetNode.elementId;
         edge2.sourceId = targetNode.elementId;
     });
 
     afterAll(async () => {
-        await request(BASE_URL)
-            .delete(`${PATH_NEO4J_NODES}/${sourceNode.elementId}`)
-            .expect(204);
+        const deleteNode = async (node) => {
+            await request(BASE_URL)
+                .delete(`${PATH_NEO4J_NODES}/${node.elementId}`)
+                .expect(204);
+        }
 
-        await request(BASE_URL)
-            .delete(`${PATH_NEO4J_NODES}/${targetNode.elementId}`)
-            .expect(204);
+        await deleteNode(sourceNode); await deleteNode(targetNode);
     });
 
     test(`POST ${PATH_NEO4J_EDGES} - Create an Edge`, async () => {
@@ -116,7 +118,7 @@ describe("Edge API Routes", () => {
             .get(`${PATH_NEO4J_EDGES}`)
             .expect(200);
 
-            validateResponseBodyArray(res, [edge1, edge2]);
+            validateResponseBodyArrayContains(res, [edge1, edge2]);
     });
 
     test(`GET ${PATH_NEO4J_EDGES}?type=FRIENDS - Retrieve all Edges by type`, async () => {
@@ -124,7 +126,7 @@ describe("Edge API Routes", () => {
             .get(`${PATH_NEO4J_EDGES}?type=FRIENDS`)
             .expect(200);
 
-        validateResponseBodyArray(res, [edge1]);
+        validateResponseBodyArrayContains(res, [edge1]);
 
         expect(res.body.data.every(
             edge => edge.type === "FRIENDS"
@@ -136,7 +138,7 @@ describe("Edge API Routes", () => {
             .get(`${PATH_NEO4J_EDGES}?properties.since=2020`)
             .expect(200);
 
-        validateResponseBodyArray(res, [edge1]);
+        validateResponseBodyArrayContains(res, [edge1]);
 
         expect(res.body.data.every(
             edge => edge.properties.since === 2020

@@ -10,42 +10,42 @@ const PORT = `${config.port}`;
 const BASE_URL = `${SCHEME}://${HOST}:${PORT}`;
 const PATH_NEO4J_NODES = '/neo4j/nodes';
 
+let node1 = new Node(null, ["Person"], { name: "John Doe" });
+let node2 = new Node(null, ["Actor"], { name: "Keanu Reeves" });
+
+function validateResponseBody(res, expected) {
+    expect(res.body.success).toBe(true);
+
+    const data = new Node(
+        res.body.data.elementId,
+        res.body.data.labels,
+        res.body.data.properties,
+    );
+
+    expect(data).toStrictEqual(expected);
+};
+
+function validateResponseBodyArrayContains(res, expected) {
+    expect(res.body.success).toBe(true);
+
+    const data = res.body.data.map(
+        node => new Node(
+            node.elementId,
+            node.labels,
+            node.properties,
+        )
+    );
+
+    expect(Array.isArray(data)).toBe(true);
+
+    expect(data).toEqual(
+        expect.arrayContaining(expected.map(
+            node => expect.objectContaining(node)
+        ))
+    );
+};
+
 describe("Node API Routes", () => {
-    let node1 = new Node(null, ["Person"], { name: "John Doe" });
-    let node2 = new Node(null, ["Actor"], { name: "Keanu Reeves" });
-
-    const validateResponseBody = (res, expected) => {
-        expect(res.body.success).toBe(true);
-
-        const data = new Node(
-            res.body.data.elementId,
-            res.body.data.labels,
-            res.body.data.properties,
-        );
-
-        expect(data).toStrictEqual(expected);
-    };
-
-    const validateResponseBodyArray = (res, expected) => {
-        expect(res.body.success).toBe(true);
-
-        const data = res.body.data.map(
-            node => new Node(
-                node.elementId,
-                node.labels,
-                node.properties,
-            )
-        );
-
-        expect(Array.isArray(data)).toBe(true);
-
-        expect(data).toEqual(
-            expect.arrayContaining(expected.map(
-                node => expect.objectContaining(node)
-            ))
-        );
-    };
-
     test(`POST ${PATH_NEO4J_NODES} - Create a Node`, async () => {
         const createNode = async (node) => {
             const res = await request(BASE_URL)
@@ -78,7 +78,7 @@ describe("Node API Routes", () => {
             .get(`${PATH_NEO4J_NODES}/`)
             .expect(200);
 
-        validateResponseBodyArray(res, [node1, node2]);
+        validateResponseBodyArrayContains(res, [node1, node2]);
     });
 
     test(`GET ${PATH_NEO4J_NODES}?label=Person - Retrieve all Nodes by labels`, async () => {
@@ -86,7 +86,7 @@ describe("Node API Routes", () => {
             .get(`${PATH_NEO4J_NODES}?labels=Person`)
             .expect(200);
 
-        validateResponseBodyArray(res, [node1]);
+        validateResponseBodyArrayContains(res, [node1]);
 
         expect(res.body.data.every(
             node => node.labels.includes("Person")
@@ -98,7 +98,7 @@ describe("Node API Routes", () => {
             .get(`${PATH_NEO4J_NODES}?properties.name=Keanu%20Reeves`)
             .expect(200);
 
-        validateResponseBodyArray(res, [node2]);
+        validateResponseBodyArrayContains(res, [node2]);
 
         expect(res.body.data.every(
             node => node.properties.name === "Keanu Reeves"
