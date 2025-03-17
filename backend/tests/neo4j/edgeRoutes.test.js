@@ -111,6 +111,14 @@ describe("Edge API Routes", () => {
         validateResponseBody(res, edge1);
     });
 
+    test(`GET ${PATH_NEO4J_EDGES} - Retrieve all Edges`, async () => {
+        const res = await request(BASE_URL)
+            .get(`${PATH_NEO4J_EDGES}`)
+            .expect(200);
+
+            validateResponseBodyArray(res, [edge1, edge2]);
+    });
+
     test(`GET ${PATH_NEO4J_EDGES}?type=FRIENDS - Retrieve all Edges by type`, async () => {
         const res = await request(BASE_URL)
             .get(`${PATH_NEO4J_EDGES}?type=FRIENDS`)
