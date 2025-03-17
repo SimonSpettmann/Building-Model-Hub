@@ -38,6 +38,11 @@ class Edge {
             .return(relationship);
 
         const records = await neo4jService.runQuery(query);
+
+        if (!records || records.length === 0) {
+            throw new Error("Edge not found");
+        }
+
         return Edge.firstFromRecords(records);
     }
 

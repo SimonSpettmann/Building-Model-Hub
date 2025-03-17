@@ -35,6 +35,11 @@ class Node {
             .return(node);
 
         const records = await neo4jService.runQuery(query);
+
+        if (!records || records.length === 0) {
+            throw new Error("Node not found");
+        }
+
         return Node.firstFromRecords(records);
     }
 
