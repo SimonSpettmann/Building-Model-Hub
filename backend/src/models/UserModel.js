@@ -32,6 +32,13 @@ class User extends Node {
         super(null, ["user"], { email });
     }
 
+    toJSON() {
+        return {
+            id: this.elementId,
+            email: this.email,
+        };
+    }
+
     static async getUser(email) {
         const users = await User.getByAttributes(null, { email });
 
