@@ -9,4 +9,5 @@ module.exports = {
     API_PATH_ROOT: '/',
     API_PATH_NEO4J_EDGES: '/neo4j/edges',
     API_PATH_NEO4J_NODES: '/neo4j/nodes',
+    API_PATH_FILES: '/files',
 }
