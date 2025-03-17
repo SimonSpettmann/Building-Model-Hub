@@ -1,16 +1,9 @@
 const request = require("supertest");
 
-const config = require("../../src/config/app");
+const config = require('../testsConfig');
+
 const Node = require("../../src/models/neo4j/NodeModel");
 const Edge = require("../../src/models/neo4j/EdgeModel");
-
-const SCHEME = `http`;
-const HOST = `localhost`;
-const PORT = `${config.port}`;
-
-const BASE_URL = `${SCHEME}://${HOST}:${PORT}`;
-const PATH_NEO4J_EDGES = '/neo4j/edges';
-const PATH_NEO4J_NODES = '/neo4j/nodes';
 
 const sourceNode = new Node(null, ["Person"], { name: "Alice" });
 const targetNode = new Node(null, ["Person"], { name: "Bob" });
@@ -55,8 +48,8 @@ function validateResponseBodyArrayContains(res, expected) {
 describe("Edge API Routes", () => {
     beforeAll(async () => {
         const createNode = async (node) => {
-            const res = await request(BASE_URL)
-                .post(`${PATH_NEO4J_NODES}`)
+            const res = await request(config.API_BASE_URL)
+                .post(`${config.API_PATH_NEO4J_NODES}`)
                 .set('Content-Type', 'application/json')
                 .send(JSON.stringify(node))
                 .expect(201);
@@ -79,18 +72,18 @@ describe("Edge API Routes", () => {
 
     afterAll(async () => {
         const deleteNode = async (node) => {
-            await request(BASE_URL)
-                .delete(`${PATH_NEO4J_NODES}/${node.elementId}`)
+            await request(config.API_BASE_URL)
+                .delete(`${config.API_PATH_NEO4J_NODES}/${node.elementId}`)
                 .expect(204);
         }
 
         await deleteNode(sourceNode); await deleteNode(targetNode);
     });
 
-    test(`POST ${PATH_NEO4J_EDGES} - Create an Edge`, async () => {
+    test(`POST ${config.API_PATH_NEO4J_EDGES} - Create an Edge`, async () => {
         const createEdge = async (edge) => {
-            const res = await request(BASE_URL)
-                .post(PATH_NEO4J_EDGES)
+            const res = await request(config.API_BASE_URL)
+                .post(config.API_PATH_NEO4J_EDGES)
                 .set('Content-Type', 'application/json')
                 .send(JSON.stringify(edge))
                 .expect(201);
@@ -105,25 +98,25 @@ describe("Edge API Routes", () => {
         await createEdge(edge1); await createEdge(edge2);
     });
 
-    test(`GET ${PATH_NEO4J_EDGES}/:elementId - Retrieve an Edge`, async () => {
-        const res = await request(BASE_URL)
-            .get(`${PATH_NEO4J_EDGES}/${edge1.elementId}`)
+    test(`GET ${config.API_PATH_NEO4J_EDGES}/:elementId - Retrieve an Edge`, async () => {
+        const res = await request(config.API_BASE_URL)
+            .get(`${config.API_PATH_NEO4J_EDGES}/${edge1.elementId}`)
             .expect(200);
 
         validateResponseBody(res, edge1);
     });
 
-    test(`GET ${PATH_NEO4J_EDGES} - Retrieve all Edges`, async () => {
-        const res = await request(BASE_URL)
-            .get(`${PATH_NEO4J_EDGES}`)
+    test(`GET ${config.API_PATH_NEO4J_EDGES} - Retrieve all Edges`, async () => {
+        const res = await request(config.API_BASE_URL)
+            .get(`${config.API_PATH_NEO4J_EDGES}`)
             .expect(200);
 
             validateResponseBodyArrayContains(res, [edge1, edge2]);
     });
 
-    test(`GET ${PATH_NEO4J_EDGES}?type=FRIENDS - Retrieve all Edges by type`, async () => {
-        const res = await request(BASE_URL)
-            .get(`${PATH_NEO4J_EDGES}?type=FRIENDS`)
+    test(`GET ${config.API_PATH_NEO4J_EDGES}?type=FRIENDS - Retrieve all Edges by type`, async () => {
+        const res = await request(config.API_BASE_URL)
+            .get(`${config.API_PATH_NEO4J_EDGES}?type=FRIENDS`)
             .expect(200);
 
         validateResponseBodyArrayContains(res, [edge1]);
@@ -133,9 +126,9 @@ describe("Edge API Routes", () => {
         )).toBe(true);
     });
 
-    test(`GET ${PATH_NEO4J_EDGES}?since=2020 - Retrieve all Edges by properties`, async () => {
-        const res = await request(BASE_URL)
-            .get(`${PATH_NEO4J_EDGES}?properties.since=2020`)
+    test(`GET ${config.API_PATH_NEO4J_EDGES}?since=2020 - Retrieve all Edges by properties`, async () => {
+        const res = await request(config.API_BASE_URL)
+            .get(`${config.API_PATH_NEO4J_EDGES}?properties.since=2020`)
             .expect(200);
 
         validateResponseBodyArrayContains(res, [edge1]);
@@ -145,11 +138,11 @@ describe("Edge API Routes", () => {
         )).toBe(true);
     });
 
-    test(`PUT ${PATH_NEO4J_EDGES}/:elementId - Update an Edge`, async () => {
+    test(`PUT ${config.API_PATH_NEO4J_EDGES}/:elementId - Update an Edge`, async () => {
         edge1.properties = { until: 2022 };
 
-        const res = await request(BASE_URL)
-            .put(`${PATH_NEO4J_EDGES}/${edge1.elementId}`)
+        const res = await request(config.API_BASE_URL)
+            .put(`${config.API_PATH_NEO4J_EDGES}/${edge1.elementId}`)
             .set('Content-Type', 'application/json')
             .send(JSON.stringify(edge1))
             .expect(200);
@@ -157,10 +150,10 @@ describe("Edge API Routes", () => {
         validateResponseBody(res, edge1);
     });
 
-    test(`DELETE ${PATH_NEO4J_EDGES}/:elementId - Delete an Edge`, async () => {
+    test(`DELETE ${config.API_PATH_NEO4J_EDGES}/:elementId - Delete an Edge`, async () => {
         const deleteEdge = async (edge) => {
-            await request(BASE_URL)
-                .delete(`${PATH_NEO4J_EDGES}/${edge.elementId}`)
+            await request(config.API_BASE_URL)
+                .delete(`${config.API_PATH_NEO4J_EDGES}/${edge.elementId}`)
                 .expect(204);
         }
 
