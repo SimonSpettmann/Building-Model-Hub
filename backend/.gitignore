@@ -135,5 +135,6 @@ dist
 .yarn/install-state.gz
 .pnp.*
 
-# Custom - Secrets
+# Custom
 /secrets
+/storage
