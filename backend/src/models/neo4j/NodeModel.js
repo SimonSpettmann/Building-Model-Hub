@@ -103,7 +103,7 @@ class Node {
 
         const query = new Cypher.Match(new Cypher.Pattern(node))
             .where(Cypher.eq(new Cypher.Function("elementId", [node]), new Cypher.Param(this.elementId)))
-            .delete(node);
+            .detachDelete(node);
 
         await neo4jService.runQuery(query);
     }
