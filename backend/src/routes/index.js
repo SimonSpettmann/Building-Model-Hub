@@ -4,6 +4,7 @@ const controller = require('../controllers')
 
 const neo4jRouter = require('./neo4jRoutes');
 const userRouter = require('./UserRoutes');
+const fileRouter = require('./FileRoutes');
 
 const router = express.Router();
 
@@ -11,5 +12,6 @@ router.get('/', controller.get);
 
 router.use('/neo4j', neo4jRouter);
 router.use('/users', userRouter);
+router.use('/files', fileRouter);
 
 module.exports = router;
