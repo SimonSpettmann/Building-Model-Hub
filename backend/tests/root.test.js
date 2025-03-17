@@ -9,15 +9,15 @@ const PORT = `${config.port}`;
 const BASE_URL = `${SCHEME}://${HOST}:${PORT}`;
 const PATH_ROOT = '/';
 
+let data = {
+    message: 'Hello, World!',
+};
+
+function validateResponseBody(res, expected) {
+    expect(res.body).toStrictEqual(expected);
+};
+
 describe("Root API Routes", () => {
-    let data = {
-        message: 'Hello, World!',
-    };
-
-    const validateResponseBody = (res, expected) => {
-        expect(res.body).toStrictEqual(expected);
-    };
-
     test(`GET ${PATH_ROOT}`, async () => {
         const res = await request(BASE_URL)
             .get(`${PATH_ROOT}`)
