@@ -34,7 +34,6 @@ class System {
     }
 
     static async initializeComponents() {
-        // Nothing to do yet
         await this.initializeComponent(User);
     }
 
