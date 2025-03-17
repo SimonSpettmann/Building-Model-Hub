@@ -71,10 +71,11 @@ class Neo4jService {
     async runCypherParams(cypher, params = {}) {
         const session = this.driver.session();
         try {
-            const response = await session.run(cypher, params);
+            const response = await session.writeTransaction(async (tx) => {
+                return await tx.run(cypher, params);
+            });
             return parseRecords(response.records);
-        }
-        finally {
+        } finally {
             await session.close();
         }
     }
