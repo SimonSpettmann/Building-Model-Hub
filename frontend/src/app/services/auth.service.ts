@@ -82,7 +82,7 @@ export class AuthService {
       const response_finish = await this.http.post<LoginResponse>(
         api_endpoint_login_finish, assertion, { withCredentials: true }
       ).toPromise();
-      
+
       if (!response_finish || !response_finish.data || !response_finish.data.userIdentifier) {
         throw new Error("The response did not contain the user identifier");
       }
@@ -97,6 +97,18 @@ export class AuthService {
     } catch (error) {
       console.error("Error during login:", error);
       return false;
+    }
+  }
+
+  async logout() {
+    const api_endpoint_logout: string = `${this.api}/users/logout`;
+
+    try {
+      await this.http.post(api_endpoint_logout, {}, { withCredentials: true }).toPromise();
+    } catch (error) {
+      console.error("Error during logout:", error);
+    } finally {
+      this.removeToken();
     }
   }
 
@@ -122,9 +134,5 @@ export class AuthService {
         throw error;
       }
     }
-  }
-
-  logout() {
-    this.removeToken();
   }
 }

@@ -15,8 +15,8 @@ export class LogoutComponent {
   private authService = inject(AuthService);
   private router = inject(Router);
 
-  constructor() {
-    this.authService.logout();
+  async ngOnInit() {
+    await this.authService.logout();
     this.router.navigate(['/']);
   }
 }
