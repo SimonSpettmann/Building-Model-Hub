@@ -1,6 +1,7 @@
 const request = require("supertest");
 
 const config = require('../testsConfig');
+const utils = require('../testsUtils');
 
 const Node = require("../../src/models/neo4j/NodeModel");
 const Edge = require("../../src/models/neo4j/EdgeModel");
@@ -47,9 +48,12 @@ function validateResponseBodyArrayContains(res, expected) {
 
 describe("Edge API Routes", () => {
     beforeAll(async () => {
+        testToken = await utils.generateTestToken();
+
         const createNode = async (node) => {
             const res = await request(config.API_BASE_URL)
                 .post(`${config.API_PATH_NEO4J_NODES}`)
+                .set('Cookie', `auth_token=${testToken}`)
                 .set('Content-Type', 'application/json')
                 .send(JSON.stringify(node))
                 .expect(201);
@@ -74,6 +78,7 @@ describe("Edge API Routes", () => {
         const deleteNode = async (node) => {
             await request(config.API_BASE_URL)
                 .delete(`${config.API_PATH_NEO4J_NODES}/${node.elementId}`)
+                .set('Cookie', `auth_token=${testToken}`)
                 .expect(204);
         }
 
@@ -84,6 +89,7 @@ describe("Edge API Routes", () => {
         const createEdge = async (edge) => {
             const res = await request(config.API_BASE_URL)
                 .post(config.API_PATH_NEO4J_EDGES)
+                .set('Cookie', `auth_token=${testToken}`)
                 .set('Content-Type', 'application/json')
                 .send(JSON.stringify(edge))
                 .expect(201);
@@ -101,6 +107,7 @@ describe("Edge API Routes", () => {
     test(`GET ${config.API_PATH_NEO4J_EDGES}/:elementId - Retrieve an Edge`, async () => {
         const res = await request(config.API_BASE_URL)
             .get(`${config.API_PATH_NEO4J_EDGES}/${edge1.elementId}`)
+            .set('Cookie', `auth_token=${testToken}`)
             .expect(200);
 
         validateResponseBody(res, edge1);
@@ -109,6 +116,7 @@ describe("Edge API Routes", () => {
     test(`GET ${config.API_PATH_NEO4J_EDGES} - Retrieve all Edges`, async () => {
         const res = await request(config.API_BASE_URL)
             .get(`${config.API_PATH_NEO4J_EDGES}`)
+            .set('Cookie', `auth_token=${testToken}`)
             .expect(200);
 
             validateResponseBodyArrayContains(res, [edge1, edge2]);
@@ -117,6 +125,7 @@ describe("Edge API Routes", () => {
     test(`GET ${config.API_PATH_NEO4J_EDGES}?type=FRIENDS - Retrieve all Edges by type`, async () => {
         const res = await request(config.API_BASE_URL)
             .get(`${config.API_PATH_NEO4J_EDGES}?type=FRIENDS`)
+            .set('Cookie', `auth_token=${testToken}`)
             .expect(200);
 
         validateResponseBodyArrayContains(res, [edge1]);
@@ -129,6 +138,7 @@ describe("Edge API Routes", () => {
     test(`GET ${config.API_PATH_NEO4J_EDGES}?since=2020 - Retrieve all Edges by properties`, async () => {
         const res = await request(config.API_BASE_URL)
             .get(`${config.API_PATH_NEO4J_EDGES}?properties.since=2020`)
+            .set('Cookie', `auth_token=${testToken}`)
             .expect(200);
 
         validateResponseBodyArrayContains(res, [edge1]);
@@ -143,6 +153,7 @@ describe("Edge API Routes", () => {
 
         const res = await request(config.API_BASE_URL)
             .put(`${config.API_PATH_NEO4J_EDGES}/${edge1.elementId}`)
+            .set('Cookie', `auth_token=${testToken}`)
             .set('Content-Type', 'application/json')
             .send(JSON.stringify(edge1))
             .expect(200);
@@ -154,6 +165,7 @@ describe("Edge API Routes", () => {
         const deleteEdge = async (edge) => {
             await request(config.API_BASE_URL)
                 .delete(`${config.API_PATH_NEO4J_EDGES}/${edge.elementId}`)
+                .set('Cookie', `auth_token=${testToken}`)
                 .expect(204);
         }
 

@@ -2,8 +2,10 @@ const express = require('express');
 
 const neo4jNodeController = require('../controllers/neo4j/NodeController');
 const neo4jEdgeController = require('../controllers/neo4j/EdgeController');
+const jwtMiddleware = require('../middleware/jwtMiddleware');
 
 const router = express.Router();
+router.use(jwtMiddleware);
 
 router.post('/nodes/', neo4jNodeController.postNode);
 router.get('/nodes/:elementId', neo4jNodeController.getNode);

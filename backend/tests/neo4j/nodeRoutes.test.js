@@ -1,8 +1,11 @@
 const request = require("supertest");
 
 const config = require('../testsConfig');
+const utils = require('../testsUtils');
 
 const Node = require("../../src/models/neo4j/NodeModel");
+
+let testToken;
 
 let node1 = new Node(null, ["Person"], { name: "John Doe" });
 let node2 = new Node(null, ["Actor"], { name: "Keanu Reeves" });
@@ -40,10 +43,15 @@ function validateResponseBodyArrayContains(res, expected) {
 };
 
 describe("Node API Routes", () => {
+    beforeAll(async () => {
+        testToken = await utils.generateTestToken();
+    });
+
     test(`POST ${config.API_PATH_NEO4J_NODES} - Create a Node`, async () => {
         const createNode = async (node) => {
             const res = await request(config.API_BASE_URL)
                 .post(`${config.API_PATH_NEO4J_NODES}`)
+                .set('Cookie', `auth_token=${testToken}`)
                 .set('Content-Type', 'application/json')
                 .send(JSON.stringify(node))
                 .expect(201);
@@ -62,6 +70,7 @@ describe("Node API Routes", () => {
     test(`GET ${config.API_PATH_NEO4J_NODES}/:elementId - Retrieve a Node`, async () => {
         const res = await request(config.API_BASE_URL)
             .get(`${config.API_PATH_NEO4J_NODES}/${node1.elementId}`)
+            .set('Cookie', `auth_token=${testToken}`)
             .expect(200);
 
         validateResponseBody(res, node1);
@@ -70,6 +79,7 @@ describe("Node API Routes", () => {
     test(`GET ${config.API_PATH_NEO4J_NODES}/ - Retrieve all Nodes`, async () => {
         const res = await request(config.API_BASE_URL)
             .get(`${config.API_PATH_NEO4J_NODES}/`)
+            .set('Cookie', `auth_token=${testToken}`)
             .expect(200);
 
         validateResponseBodyArrayContains(res, [node1, node2]);
@@ -78,6 +88,7 @@ describe("Node API Routes", () => {
     test(`GET ${config.API_PATH_NEO4J_NODES}?label=Person - Retrieve all Nodes by labels`, async () => {
         const res = await request(config.API_BASE_URL)
             .get(`${config.API_PATH_NEO4J_NODES}?labels=Person`)
+            .set('Cookie', `auth_token=${testToken}`)
             .expect(200);
 
         validateResponseBodyArrayContains(res, [node1]);
@@ -90,6 +101,7 @@ describe("Node API Routes", () => {
     test(`GET ${config.API_PATH_NEO4J_NODES}?name=Keanu Reeves - Retrieve all Nodes by properties`, async () => {
         const res = await request(config.API_BASE_URL)
             .get(`${config.API_PATH_NEO4J_NODES}?properties.name=Keanu%20Reeves`)
+            .set('Cookie', `auth_token=${testToken}`)
             .expect(200);
 
         validateResponseBodyArrayContains(res, [node2]);
@@ -105,6 +117,7 @@ describe("Node API Routes", () => {
 
         const res = await request(config.API_BASE_URL)
             .put(`${config.API_PATH_NEO4J_NODES}/${node1.elementId}`)
+            .set('Cookie', `auth_token=${testToken}`)
             .set('Content-Type', 'application/json')
             .send(JSON.stringify(node1))
             .expect(200);
@@ -116,6 +129,7 @@ describe("Node API Routes", () => {
         const deleteNode = async (node) => {
             await request(config.API_BASE_URL)
                 .delete(`${config.API_PATH_NEO4J_NODES}/${node.elementId}`)
+                .set('Cookie', `auth_token=${testToken}`)
                 .expect(204);
         }
 
