@@ -67,8 +67,7 @@ class File extends Node {
 
     async create() {
         await super.create();
-        File.node.relate(this, "FILE");
-        await File.node.update();
+        await File.node.relate(this, "FILE");
     }
 }
 

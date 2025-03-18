@@ -62,8 +62,7 @@ class ProblemDescription extends Node {
 
     async create() {
         await super.create();
-        ProblemDescription.node.relate(this, "PD");
-        await ProblemDescription.node.update();
+        await ProblemDescription.node.relate(this, "PD");
     }
 }
 

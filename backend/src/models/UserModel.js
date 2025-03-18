@@ -87,8 +87,7 @@ class User extends Node {
 
     async create() {
         await super.create();
-        User.node.relate(this, "USER");
-        await User.node.update();
+        await User.node.relate(this, "USER");
     }
 
     getUserIdentifier() {
