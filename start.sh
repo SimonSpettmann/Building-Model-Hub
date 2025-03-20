@@ -20,8 +20,8 @@ function script_flags () {
       continue
     fi
 
-    # Check for "--update" flag
-    if [ "$arg" == "--update" ]; then
+    # Check for "--detach" flag
+    if [ "$arg" == "--detach" ]; then
       # Set detach mode
       DETACH_MODE="--detach"
       continue
