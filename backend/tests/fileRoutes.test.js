@@ -1,5 +1,3 @@
-const fs = require('fs');
-
 const request = require('supertest');
 
 const File = require('../src/models/FileModel');
@@ -11,10 +9,6 @@ const utils = require('./testsUtils');
 let testToken;
 
 let file;
-let filePath;
-
-const fileName = 'testFile.txt';
-const fileContent = 'This is a test file.';
 
 function validateResponseBody(res, expected) {
     const data = new File(
@@ -32,21 +26,17 @@ describe('File API Tests', () => {
     beforeAll(async () => {
         testToken = await utils.generateTestToken();
 
-        filePath = utils.createTestFile(
-            fileName, fileContent
-        );
+        const fileName = 'testFile.txt';
+        const fileContent = 'This is a test file.';
 
-        const fileStats = fs.statSync(filePath);
-        const fileSize = fileStats.size;
+        const { fileSize: size, fileSha256: sha256 } =
+            utils.createTestFile(fileName, fileContent);
 
-        const fileBuffer = fs.readFileSync(filePath);
-        const fileHash = fileUtils.computeHash(fileBuffer);
-
-        file = new File(null, fileName, '3dModel', fileSize, fileHash);
+        file = new File(null, fileName, '3dModel', size, sha256);
     });
 
     afterAll(async () => {
-        utils.deleteTestFile(filePath);
+        utils.deleteTestFile(file.name);
 
         if (file.elementId) {
             try {
@@ -62,7 +52,7 @@ describe('File API Tests', () => {
         const res = await request(config.API_BASE_URL)
             .post(config.API_PATH_FILES)
             .set('Cookie', `auth_token=${testToken}`)
-            .attach('file', filePath)
+            .attach('file', utils.getTestFile(file.name))
             .field('type', file.type);
 
         expect(res.status).toBe(201);
