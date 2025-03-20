@@ -4,6 +4,7 @@ const ProblemDescription = require('../src/models/ProblemDescriptionModel');
 
 const config = require('./testsConfig');
 const utils = require('./testsUtils');
+const examples = require('./testsExamples');
 
 let testToken;
 let testProblemDescription;
@@ -34,8 +35,7 @@ function validateResponseBodyArrayContains(res, expected) {
 describe('Problem Description API Tests', () => {
     beforeAll(async () => {
         testToken = await utils.generateTestToken();
-        testProblemDescription = new ProblemDescription(
-            null, { example: "Initial test data" });
+        testProblemDescription = examples.getProblemDescription();
     });
 
     afterAll(async () => {

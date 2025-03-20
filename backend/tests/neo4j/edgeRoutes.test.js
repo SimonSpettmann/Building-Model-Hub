@@ -6,11 +6,10 @@ const utils = require('../testsUtils');
 const Node = require("../../src/models/neo4j/NodeModel");
 const Edge = require("../../src/models/neo4j/EdgeModel");
 
-const sourceNode = new Node(null, ["Person"], { name: "Alice" });
-const targetNode = new Node(null, ["Person"], { name: "Bob" });
+const examples = require('../testsExamples');
 
-let edge1 = new Edge(null, null, null, "FRIENDS", { since: 2020 });
-let edge2 = new Edge(null, null, null, "ENEMIES", { since: 1010 });
+let sourceNode, targetNode;
+let edge1, edge2;
 
 function validateResponseBody(res, expected) {
     expect(res.body.success).toBe(true);
@@ -49,6 +48,12 @@ function validateResponseBodyArrayContains(res, expected) {
 describe("Edge API Routes", () => {
     beforeAll(async () => {
         testToken = await utils.generateTestToken();
+
+        sourceNode = examples.getNode1();
+        targetNode = examples.getNode2();
+
+        edge1 = examples.getEdge1();
+        edge2 = examples.getEdge2();
 
         const createNode = async (node) => {
             const res = await request(config.API_BASE_URL)

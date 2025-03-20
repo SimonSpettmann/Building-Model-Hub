@@ -5,10 +5,11 @@ const utils = require('../testsUtils');
 
 const Node = require("../../src/models/neo4j/NodeModel");
 
+const examples = require('../testsExamples');
+
 let testToken;
 
-let node1 = new Node(null, ["Person"], { name: "John Doe" });
-let node2 = new Node(null, ["Actor"], { name: "Keanu Reeves" });
+let node1, node2;
 
 function validateResponseBody(res, expected) {
     expect(res.body.success).toBe(true);
@@ -45,6 +46,9 @@ function validateResponseBodyArrayContains(res, expected) {
 describe("Node API Routes", () => {
     beforeAll(async () => {
         testToken = await utils.generateTestToken();
+
+        node1 = examples.getNode1();
+        node2 = examples.getNode2();
     });
 
     test(`POST ${config.API_PATH_NEO4J_NODES} - Create a Node`, async () => {
@@ -85,16 +89,16 @@ describe("Node API Routes", () => {
         validateResponseBodyArrayContains(res, [node1, node2]);
     });
 
-    test(`GET ${config.API_PATH_NEO4J_NODES}?label=Person - Retrieve all Nodes by labels`, async () => {
+    test(`GET ${config.API_PATH_NEO4J_NODES}?label=Character - Retrieve all Nodes by labels`, async () => {
         const res = await request(config.API_BASE_URL)
-            .get(`${config.API_PATH_NEO4J_NODES}?labels=Person`)
+            .get(`${config.API_PATH_NEO4J_NODES}?labels=Character`)
             .set('Cookie', `auth_token=${testToken}`)
             .expect(200);
 
         validateResponseBodyArrayContains(res, [node1]);
 
         expect(res.body.data.every(
-            node => node.labels.includes("Person")
+            node => node.labels.includes("Character")
         )).toBe(true);
     });
 

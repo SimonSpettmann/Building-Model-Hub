@@ -5,6 +5,7 @@ const fileUtils = require('../src/utils/FileUtils');
 
 const config = require('./testsConfig');
 const utils = require('./testsUtils');
+const examples = require('./testsExamples');
 
 let testToken;
 
@@ -26,13 +27,7 @@ describe('File API Tests', () => {
     beforeAll(async () => {
         testToken = await utils.generateTestToken();
 
-        const fileName = 'testFile.txt';
-        const fileContent = 'This is a test file.';
-
-        const { fileSize: size, fileSha256: sha256 } =
-            utils.createTestFile(fileName, fileContent);
-
-        file = new File(null, fileName, '3dModel', size, sha256);
+        file = examples.getFileBuildingModel();
     });
 
     afterAll(async () => {
