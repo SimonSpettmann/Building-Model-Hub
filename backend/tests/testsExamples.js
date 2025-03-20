@@ -41,13 +41,13 @@ function getFile(type) {
 }
 
 exports.getFileBuildingModel = () => {
-    return getFile('3dModel');
+    return getFile(File.types.buildingModel);
 }
 
 exports.getFileFloorplan = () => {
-    return getFile('Floorplan');
+    return getFile(File.types.floorplan);
 }
 
 exports.getFileGraphDump = () => {
-    return getFile('graphDump');
+    return getFile(File.types.graphDump);
 }

@@ -3,6 +3,12 @@ const Node = require('./neo4j/NodeModel');
 class File extends Node {
     static node = new Node(null, ["files"], {});
 
+    static types = {
+            buildingModel: "buildingModel",
+            floorplan: "floorplan",
+            graphDump: "graphDump",
+    };
+
     static async initialize() {
         const records = await Node.getByAttributes(File.node.labels);
 

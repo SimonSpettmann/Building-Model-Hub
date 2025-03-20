@@ -5,8 +5,6 @@ const config = require('../config/storage');
 const File = require('../models/FileModel');
 const fileUtils = require('../utils/FileUtils');
 
-const allowedTypes = ["3dModel", "Floorplan", "graphDump"];
-
 module.exports.upload = async (req, res) => {
     try {
         if (!req.file) {
@@ -19,9 +17,9 @@ module.exports.upload = async (req, res) => {
         const size = req.file.size;
         const type = req.body.type;
 
-        if (!type || !allowedTypes.includes(type)) {
+        if (!type || !Object.values(File.types).includes(type)) {
             return res.status(400).json(
-                { error: `Invalid type. Allowed types: ${allowedTypes}` }
+                { error: `Invalid type. Allowed types: ${Object.values(File.types)}` }
             );
         }
 
