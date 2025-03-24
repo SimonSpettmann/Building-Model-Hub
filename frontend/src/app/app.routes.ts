@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 
 import { HelloWorldComponent } from './views/hello-world/hello-world.component';
-import { RegistrationComponent } from './components/registration/registration.component';
+import { RegistrationComponent } from './views/registration/registration.component';
 import { LoginComponent } from './components/login/login.component';
 import { LogoutComponent } from './components/logout/logout.component';
 import { AuthGuard } from './guards/auth.guard';
