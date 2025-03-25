@@ -20,6 +20,7 @@
     "@angular/router": "^19.1.0",
     "@ownid/webauthn": "^1.0.0",
     "@xeokit/xeokit-sdk": "github:Simon-Spettmann-RUB/xeokit-sdk",
+    "file-saver": "^2.0.5",
     "jszip": "^3.10.1",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
