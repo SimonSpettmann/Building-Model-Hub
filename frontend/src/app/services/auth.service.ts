@@ -135,4 +135,11 @@ export class AuthService {
       }
     }
   }
+
+  getUserIdentifier(): string {
+    const authToken: AuthToken | null = this.getToken();
+    if (!authToken) throw new Error("No auth token found");
+
+    return authToken.userIdentifier;
+  }  
 }
