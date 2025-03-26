@@ -1,2 +1,1 @@
-export interface Neo4j {
-}
+export type ElementId = string | null;
