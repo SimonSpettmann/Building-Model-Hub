@@ -13,6 +13,7 @@ type ViewMode = 'buildingModel' | 'floorplans' | 'graphDump';
 
 @Component({
   selector: 'app-building',
+  standalone: true,
   imports: [CommonModule, HeaderComponent, VisNetworkComponent, XeokitSdkComponent, ImageCarouselComponent],
   templateUrl: './building.component.html',
   styleUrls: ['./building.component.scss']
