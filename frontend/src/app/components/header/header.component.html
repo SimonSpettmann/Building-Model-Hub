@@ -1,1 +1,12 @@
-<p>header works!</p>
+<div class="left">
+  <div class="branding">
+    <img src="/iDesignVM.svg" alt="iDesignVM Logo">
+    <span>iDesignVM</span>
+  </div>
+</div>
+
+<div class="right">
+  <button (click)="navigateTo('upload')">Upload</button>
+  <button (click)="navigateTo('home')">Home</button>
+  <button class="user-bubble" (click)="confirmLogout()">{{ userIdentifier }}</button>
+</div>
