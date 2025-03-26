@@ -1,0 +1,38 @@
+{
+    "nutzflaeche": {
+        "bereich": "NUF 2",
+        "minimum_m2": 300
+    },
+    "raumaufteilung": {
+        "bueros": {
+            "anzahl": 8,
+            "mindestraumgroesse_m2": 20
+        },
+        "flur": {
+            "beschreibung": "Verbindet alle Räume"
+        },
+        "toiletten": {
+            "anzahl": 2,
+            "tageslicht": true
+        },
+        "eingang": {
+            "haupt": true,
+            "neben": true
+        }
+    },
+    "raumanforderungen": {
+        "bueros": {
+            "mindestraumgroesse_m2": 20,
+            "fenster": true
+        },
+        "sanitaer": {
+            "anzahl": 2,
+            "tageslicht": true
+        },
+        "erschliessung": {
+            "haupteingang": true,
+            "nebeneingang": true,
+            "flur": "Ermöglicht sinnvolle Erreichbarkeit aller Räume"
+        }
+    }
+}
