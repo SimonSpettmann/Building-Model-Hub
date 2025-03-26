@@ -1,1 +1,23 @@
-<p>dashboard works!</p>
+<app-header></app-header>
+
+<div class="page-content" [class.empty]="!searchResultsReady">
+  <div class="search-container">
+    <input type="text" class="search-bar" placeholder="Search buildings..." [(ngModel)]="searchQuery"
+      (input)="onInputChange(searchQuery)" />
+  </div>
+
+  <div class="search-divider" *ngIf="searchResultsReady"></div>
+
+  <div class="results-wrapper" *ngIf="searchResultsReady">
+    <div class="results-container">
+      <a class="result-item" *ngFor="let building of buildings" [routerLink]="['/building', building.id]">
+        <div class="result-score">{{ building.score }}%</div>
+        <span class="separator">|</span>
+        <div class="result-info">
+          <div class="result-name">{{ building.name }},</div>
+          <div class="result-location">{{ building.location }}</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
