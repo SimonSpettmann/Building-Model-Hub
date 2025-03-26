@@ -1,1 +1,55 @@
-<p>building works!</p>
+<app-header></app-header>
+
+<div class="building-container">
+  <div class="building-header">
+    <div class="building-info">
+      <h1 class="building-title">{{ building?.name }}</h1>
+      <p class="building-location">Location: {{ building?.location }}</p>          
+    </div>
+    <button class="download-button" (click)="download()">Download</button>
+  </div>
+
+  <div class="section-row">
+
+    <div class="building-infos" id="files">
+      <div class="header">
+        <div class="title">Building Files</div>
+        <div class="toggle-buttons">
+          <button [class.active]="selectedView === 'graphDump'" (click)="toggleView('graphDump')">Graph Dump</button>
+          <span class="separator">/</span>
+          <button [class.active]="selectedView === 'buildingModel'" (click)="toggleView('buildingModel')">3D Model</button>
+          <span class="separator">/</span>
+          <button [class.active]="selectedView === 'floorplans'" (click)="toggleView('floorplans')">Floor Plan</button>
+        </div>
+      </div>
+
+      <hr>
+
+      <div class="content">
+        <div class="content-media" [hidden]="selectedView !== 'graphDump'">
+          <app-vis-network [graphDump]="graphDump"></app-vis-network>
+        </div>
+
+        <div class="content-media" [hidden]="selectedView !== 'buildingModel'">
+          <app-xeokit-sdk *ngIf="buildingModel" [model]="buildingModel"></app-xeokit-sdk>
+        </div>
+
+        <div class="content-media" [hidden]="selectedView !== 'floorplans'">
+          <app-image-carousel [images]="floorplans" alt="Floor Plans"></app-image-carousel>
+        </div>
+      </div>
+    </div>
+
+    <div class="building-infos" id="pd">
+      <div class="header">
+        <div class="title">Problem Description (JSON)</div>
+      </div>
+
+      <hr>
+
+      <div class="content">
+        <code [innerHTML]="formattedJson"></code>
+      </div>
+    </div>
+  </div>
+</div>
