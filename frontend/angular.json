@@ -39,7 +39,11 @@
             "styles": [
               "src/styles.scss"
             ],
-            "scripts": []
+            "scripts": [],
+            "allowedCommonJsDependencies": [
+              "jszip",
+              "file-saver"
+            ]
           },
           "configurations": {
             "production": {
