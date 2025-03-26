@@ -6,6 +6,7 @@ import { LoginComponent } from './views/login/login.component';
 import { LogoutComponent } from './views/logout/logout.component';
 import { AuthGuard } from './guards/auth.guard';
 import { DashboardComponent } from './views/dashboard/dashboard.component';
+import { BuildingComponent } from './views/building/building.component';
 import { UploadComponent } from './views/upload/upload.component';
 
 export const routes: Routes = [
@@ -15,6 +16,8 @@ export const routes: Routes = [
         children: [
             // Protected routes go here
             { path: '', component: DashboardComponent },
+            { path: 'building/:id', component: BuildingComponent },
+            { path: 'building', component: BuildingComponent },
             { path: 'upload', component: UploadComponent },
         ]
     },
