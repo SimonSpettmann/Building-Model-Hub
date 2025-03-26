@@ -42,6 +42,8 @@ services:
     volumes:
       - ./backend/storage:/opt/bmh/backend/storage
       - ./backend/secrets:/opt/bmh/backend/secrets
+    depends_on:
+      - database
 
   database:
     restart: always
