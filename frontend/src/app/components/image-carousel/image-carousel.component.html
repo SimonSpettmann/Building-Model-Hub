@@ -1,1 +1,9 @@
-<p>image-carousel works!</p>
+<div class="carousel" *ngIf="images.length > 0">
+  <button class="nav left" (click)="prevImage()" [disabled]="!canGoPrev">&lt;</button>
+  <img class="carousel-image" [src]="images[currentIndex]" [alt]="alt" />
+  <button class="nav right" (click)="nextImage()" [disabled]="!canGoNext">&gt;</button>
+</div>
+
+<div class="carousel-empty" *ngIf="images.length === 0">
+  <p>Keine Bilder verfügbar.</p>
+</div>
