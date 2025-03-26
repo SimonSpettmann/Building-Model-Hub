@@ -18,4 +18,6 @@ FROM nginx:stable-alpine
 COPY --from=build --chown=www-data:www-data \
     /opt/bmh/frontend/dist/frontend/browser /usr/share/nginx/html
 
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+
 CMD ["nginx", "-g", "daemon off;"]
