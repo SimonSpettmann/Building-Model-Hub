@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { VisNetworkComponent } from './vis-network.component';
 
-describe('VisNetworkComponent', () => {
+describe('GraphViewerComponent', () => {
   let component: VisNetworkComponent;
   let fixture: ComponentFixture<VisNetworkComponent>;
 
