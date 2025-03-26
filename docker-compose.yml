@@ -33,6 +33,12 @@ services:
     depends_on:
       - backend
 
+  init-storage:
+    image: busybox
+    volumes:
+      - ./backend/storage:/opt/bmh/backend/storage
+    command: chown -R 1000:1000 /opt/bmh/backend/storage
+
   backend:
     restart: always
     build:
@@ -43,6 +49,7 @@ services:
       - ./backend/storage:/opt/bmh/backend/storage
       - ./backend/secrets:/opt/bmh/backend/secrets
     depends_on:
+      - init-storage
       - database
 
   database:

@@ -22,6 +22,11 @@ services:
     volumes:
       - ./frontend:/opt/bmh/frontend
 
+  init-storage:
+    extends:
+      file: docker-compose.yml
+      service: init-storage
+
   backend:
     extends:
       file: docker-compose.yml
