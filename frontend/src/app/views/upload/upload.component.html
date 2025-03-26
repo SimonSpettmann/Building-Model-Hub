@@ -1,1 +1,36 @@
-<p>upload works!</p>
+<app-header></app-header>
+<div class="page-content">
+  <form (submit)="handleUpload($event)">
+    <div>
+      <label>Building Name</label>
+      <input type="text" name="building-name" required [(ngModel)]="name" placeholder="Enter building name..." />
+    </div>
+
+    <div>
+      <label>Building Location</label>
+      <input type="text" name="building-location" required [(ngModel)]="location" placeholder="Enter building location..." />
+    </div>
+
+    <div>
+      <label>Graph Dump (.dump)</label>
+      <input type="file" name="graph-dump" accept=".dump" #graphDumpInput />
+    </div>
+
+    <div>
+      <label>3D Model (.ifc)</label>
+      <input type="file" name="building-model" accept=".ifc" #buildingModelInput />
+    </div>
+
+    <div>
+      <label>Floor Plans (image/*)</label>
+      <input type="file" name="floorplan" multiple accept="image/*" #floorplanInput />
+    </div>
+
+    <div>
+      <label>Problem Description (JSON)</label>
+      <textarea name="problem-description" [(ngModel)]="problemDescriptionRaw" placeholder="Paste JSON here..."></textarea>
+    </div>
+
+    <button type="submit" class="upload-button">Upload</button>
+  </form>
+</div>
