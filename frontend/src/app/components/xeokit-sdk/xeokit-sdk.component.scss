@@ -1,13 +1,24 @@
+:host {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+}
+
 #viewerCanvas {
-    display: block;
-    width: 100%;
-    height: 100%
+  width: 100%;
+  height: 100%;
+  display: block;
+  background-color: #eaeaea;
 }
 
 #viewerNavCubeCanvas {
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    width: 15em;
-    height: 15em;
+  position: absolute;
+  width: 17.5%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  bottom: 1.25%;
+  right: 1.25%;
+  z-index: 10;
 }
